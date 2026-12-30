@@ -355,7 +355,8 @@
     .pm-shots figcaption { text-align: center; }
     .pm-shots a { display: block; border-radius: 8px; cursor: zoom-in; }
     .pm-shots a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .pm-shots img { width: auto; max-width: 100%; max-height: 460px; margin: 0 auto; }
+    /* 이미지가 늦게 와도 팝업 높이가 변하지 않도록 원본 비율(--w, --h)로 자리를 먼저 잡는다 (최대 높이 460px) */
+    .pm-shots img { width: min(100%, calc(var(--w) * 1px), calc(460px * var(--w) / var(--h))); aspect-ratio: var(--w) / var(--h); margin: 0 auto; }
     .pm-link { display: inline-block; margin-top: 18px; font-size: 13px; font-weight: 600; color: var(--accent); }
     .pm-link:hover { text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 720px) {
@@ -673,7 +674,6 @@
             <p class="company-scope"><span class="scope-label">담당</span><span>비디오 · DA 광고</span></p>
             <ul class="company-duties">
               <li>YouTube 비디오 광고의 AI 기반 CTR·VTR 최적화 상품 기획·출시</li>
-              <li>비디오·DA 광고 플랫폼의 SSP 기능 고도화 및 개편 기획</li>
             </ul>
           </div>
 
@@ -704,7 +704,7 @@
               </dl>
                 <details class="fig-toggle">
                   <summary>산출물 보기</summary>
-                  <figure id="career-cjenm-p01-figure" class="shot-figure"><img src="assets/projects/career-cjenm-p01.jpg" alt="서비스 아키텍처 정의" loading="lazy"><figcaption>서비스 아키텍처 정의</figcaption></figure>
+                  <figure id="career-cjenm-p01-figure" class="shot-figure"><img src="assets/projects/career-cjenm-p01.jpg" alt="서비스 아키텍처 정의" width="1194" height="618" loading="lazy"><figcaption>서비스 아키텍처 정의</figcaption></figure>
                 </details>
             </article>
           </div>
@@ -755,7 +755,7 @@
               </dl>
                 <details class="fig-toggle">
                   <summary>산출물 보기</summary>
-                  <figure id="career-igaworks-p01-figure" class="shot-figure"><img src="assets/projects/career-igaworks-p01.jpg" alt="어드민 스토리보드" loading="lazy"><figcaption>어드민 스토리보드</figcaption></figure>
+                  <figure id="career-igaworks-p01-figure" class="shot-figure"><img src="assets/projects/career-igaworks-p01.jpg" alt="어드민 스토리보드" width="1177" height="673" loading="lazy"><figcaption>어드민 스토리보드</figcaption></figure>
                 </details>
             </article>
             <article id="career-igaworks-p02" class="project">
@@ -781,7 +781,7 @@
               </dl>
                 <details class="fig-toggle">
                   <summary>산출물 보기</summary>
-                  <figure id="career-igaworks-p02-figure" class="shot-figure"><img src="assets/projects/career-igaworks-p02.jpg" alt="네이티브 광고 타입 워크플로우" loading="lazy"><figcaption>네이티브 광고 타입 워크플로우</figcaption></figure>
+                  <figure id="career-igaworks-p02-figure" class="shot-figure"><img src="assets/projects/career-igaworks-p02.jpg" alt="네이티브 광고 타입 워크플로우" width="988" height="787" loading="lazy"><figcaption>네이티브 광고 타입 워크플로우</figcaption></figure>
                 </details>
             </article>
             <div id="career-igaworks-more" class="more-projects">
@@ -845,7 +845,7 @@
               </dl>
                 <details class="fig-toggle">
                   <summary>산출물 보기</summary>
-                  <figure id="career-cizion-p01-figure" class="shot-figure"><img src="assets/projects/career-cizion-p01.jpg" alt="지면 Tier별 최적화 프로세스" loading="lazy"><figcaption>지면 Tier별 최적화 프로세스</figcaption></figure>
+                  <figure id="career-cizion-p01-figure" class="shot-figure"><img src="assets/projects/career-cizion-p01.jpg" alt="지면 Tier별 최적화 프로세스" width="1600" height="924" loading="lazy"><figcaption>지면 Tier별 최적화 프로세스</figcaption></figure>
                 </details>
             </article>
             <article id="career-cizion-p02" class="project">
@@ -871,7 +871,7 @@
               </dl>
                 <details class="fig-toggle">
                   <summary>산출물 보기</summary>
-                  <figure id="career-cizion-p02-figure" class="shot-figure"><img src="assets/projects/career-cizion-p02.jpg" alt="SSP 대시보드 스토리보드" loading="lazy"><figcaption>SSP 대시보드 스토리보드</figcaption></figure>
+                  <figure id="career-cizion-p02-figure" class="shot-figure"><img src="assets/projects/career-cizion-p02.jpg" alt="SSP 대시보드 스토리보드" width="869" height="488" loading="lazy"><figcaption>SSP 대시보드 스토리보드</figcaption></figure>
                 </details>
             </article>
             <div id="career-cizion-more" class="more-projects">
@@ -950,8 +950,8 @@
       </dl>
       <div class="pm-shots">
         <h4>산출물 <span>눌러서 크게 보기</span></h4>
-        <figure class="shot-figure"><a href="assets/projects/more-igaworks-sdk-1.jpg" target="_blank" rel="noopener" aria-label="와이어프레임 및 상세 로직 크게 보기"><img src="assets/projects/more-igaworks-sdk-1.jpg" alt="OfferWall SDK 리뉴얼 - 와이어프레임 및 상세 로직" width="515" height="1013"></a><figcaption>와이어프레임 및 상세 로직</figcaption></figure>
-        <figure class="shot-figure"><a href="assets/projects/more-igaworks-sdk-2.jpg" target="_blank" rel="noopener" aria-label="리포트 데이터 항목 As-is / To-be 정의 크게 보기"><img src="assets/projects/more-igaworks-sdk-2.jpg" alt="OfferWall SDK 리뉴얼 - 리포트 데이터 항목 As-is / To-be 정의" width="1600" height="279"></a><figcaption>리포트 데이터 항목 As-is / To-be 정의</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-sdk-1.jpg" target="_blank" rel="noopener" aria-label="와이어프레임 및 상세 로직 크게 보기"><img src="assets/projects/more-igaworks-sdk-1.jpg" alt="OfferWall SDK 리뉴얼 - 와이어프레임 및 상세 로직" width="515" height="1013" style="--w:515;--h:1013" decoding="sync"></a><figcaption>와이어프레임 및 상세 로직</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-sdk-2.jpg" target="_blank" rel="noopener" aria-label="리포트 데이터 항목 As-is / To-be 정의 크게 보기"><img src="assets/projects/more-igaworks-sdk-2.jpg" alt="OfferWall SDK 리뉴얼 - 리포트 데이터 항목 As-is / To-be 정의" width="1600" height="279" style="--w:1600;--h:279" decoding="sync"></a><figcaption>리포트 데이터 항목 As-is / To-be 정의</figcaption></figure>
       </div>
     </template>
     <template id="m-igaworks-cs">
@@ -965,9 +965,9 @@
       </dl>
       <div class="pm-shots">
         <h4>산출물 <span>눌러서 크게 보기</span></h4>
-        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cs-1.jpg" target="_blank" rel="noopener" aria-label="CS 처리 서식 및 케이스별 규칙 크게 보기"><img src="assets/projects/more-igaworks-cs-1.jpg" alt="오퍼월 CS 대량 처리 - CS 처리 서식 및 케이스별 규칙" width="1400" height="566"></a><figcaption>CS 처리 서식 및 케이스별 규칙</figcaption></figure>
-        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cs-2.jpg" target="_blank" rel="noopener" aria-label="대량 처리 알고리즘 크게 보기"><img src="assets/projects/more-igaworks-cs-2.jpg" alt="오퍼월 CS 대량 처리 - 대량 처리 알고리즘" width="2048" height="414"></a><figcaption>대량 처리 알고리즘</figcaption></figure>
-        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cs-3.jpg" target="_blank" rel="noopener" aria-label="운영툴 화면 설계 크게 보기"><img src="assets/projects/more-igaworks-cs-3.jpg" alt="오퍼월 CS 대량 처리 - 운영툴 화면 설계" width="980" height="1121"></a><figcaption>운영툴 화면 설계</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cs-1.jpg" target="_blank" rel="noopener" aria-label="CS 처리 서식 및 케이스별 규칙 크게 보기"><img src="assets/projects/more-igaworks-cs-1.jpg" alt="오퍼월 CS 대량 처리 - CS 처리 서식 및 케이스별 규칙" width="1400" height="566" style="--w:1400;--h:566" decoding="sync"></a><figcaption>CS 처리 서식 및 케이스별 규칙</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cs-2.jpg" target="_blank" rel="noopener" aria-label="대량 처리 알고리즘 크게 보기"><img src="assets/projects/more-igaworks-cs-2.jpg" alt="오퍼월 CS 대량 처리 - 대량 처리 알고리즘" width="2048" height="414" style="--w:2048;--h:414" decoding="sync"></a><figcaption>대량 처리 알고리즘</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cs-3.jpg" target="_blank" rel="noopener" aria-label="운영툴 화면 설계 크게 보기"><img src="assets/projects/more-igaworks-cs-3.jpg" alt="오퍼월 CS 대량 처리 - 운영툴 화면 설계" width="980" height="1121" style="--w:980;--h:1121" decoding="sync"></a><figcaption>운영툴 화면 설계</figcaption></figure>
       </div>
     </template>
     <template id="m-igaworks-cpa">
@@ -981,9 +981,9 @@
       </dl>
       <div class="pm-shots">
         <h4>산출물 <span>눌러서 크게 보기</span></h4>
-        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cpa-1.jpg" target="_blank" rel="noopener" aria-label="참여 유형별 User Flow 크게 보기"><img src="assets/projects/more-igaworks-cpa-1.jpg" alt="CPA 광고 상품 - 참여 유형별 User Flow" width="777" height="833"></a><figcaption>참여 유형별 User Flow</figcaption></figure>
-        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cpa-2.jpg" target="_blank" rel="noopener" aria-label="화면별 스토리보드 및 로직 정의 크게 보기"><img src="assets/projects/more-igaworks-cpa-2.jpg" alt="CPA 광고 상품 - 화면별 스토리보드 및 로직 정의" width="1268" height="570"></a><figcaption>화면별 스토리보드 및 로직 정의</figcaption></figure>
-        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cpa-3.jpg" target="_blank" rel="noopener" aria-label="신규 데이터 적재 항목 정의 크게 보기"><img src="assets/projects/more-igaworks-cpa-3.jpg" alt="CPA 광고 상품 - 신규 데이터 적재 항목 정의" width="1400" height="496"></a><figcaption>신규 데이터 적재 항목 정의</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cpa-1.jpg" target="_blank" rel="noopener" aria-label="참여 유형별 User Flow 크게 보기"><img src="assets/projects/more-igaworks-cpa-1.jpg" alt="CPA 광고 상품 - 참여 유형별 User Flow" width="777" height="833" style="--w:777;--h:833" decoding="sync"></a><figcaption>참여 유형별 User Flow</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cpa-2.jpg" target="_blank" rel="noopener" aria-label="화면별 스토리보드 및 로직 정의 크게 보기"><img src="assets/projects/more-igaworks-cpa-2.jpg" alt="CPA 광고 상품 - 화면별 스토리보드 및 로직 정의" width="1268" height="570" style="--w:1268;--h:570" decoding="sync"></a><figcaption>화면별 스토리보드 및 로직 정의</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cpa-3.jpg" target="_blank" rel="noopener" aria-label="신규 데이터 적재 항목 정의 크게 보기"><img src="assets/projects/more-igaworks-cpa-3.jpg" alt="CPA 광고 상품 - 신규 데이터 적재 항목 정의" width="1400" height="496" style="--w:1400;--h:496" decoding="sync"></a><figcaption>신규 데이터 적재 항목 정의</figcaption></figure>
       </div>
     </template>
     <template id="m-igaworks-widget">
@@ -997,8 +997,8 @@
       </dl>
       <div class="pm-shots">
         <h4>산출물 <span>눌러서 크게 보기</span></h4>
-        <figure class="shot-figure"><a href="assets/projects/more-igaworks-widget-1.jpg" target="_blank" rel="noopener" aria-label="위젯 UI 설계 크게 보기"><img src="assets/projects/more-igaworks-widget-1.jpg" alt="위젯형 광고 상품 - 위젯 UI 설계" width="1309" height="740"></a><figcaption>위젯 UI 설계</figcaption></figure>
-        <figure class="shot-figure"><a href="assets/projects/more-igaworks-widget-2.jpg" target="_blank" rel="noopener" aria-label="매체 커스텀 항목 정의 크게 보기"><img src="assets/projects/more-igaworks-widget-2.jpg" alt="위젯형 광고 상품 - 매체 커스텀 항목 정의" width="1314" height="747"></a><figcaption>매체 커스텀 항목 정의</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-widget-1.jpg" target="_blank" rel="noopener" aria-label="위젯 UI 설계 크게 보기"><img src="assets/projects/more-igaworks-widget-1.jpg" alt="위젯형 광고 상품 - 위젯 UI 설계" width="1309" height="740" style="--w:1309;--h:740" decoding="sync"></a><figcaption>위젯 UI 설계</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-widget-2.jpg" target="_blank" rel="noopener" aria-label="매체 커스텀 항목 정의 크게 보기"><img src="assets/projects/more-igaworks-widget-2.jpg" alt="위젯형 광고 상품 - 매체 커스텀 항목 정의" width="1314" height="747" style="--w:1314;--h:747" decoding="sync"></a><figcaption>매체 커스텀 항목 정의</figcaption></figure>
       </div>
     </template>
     <template id="m-igaworks-native">
@@ -1012,8 +1012,8 @@
       </dl>
       <div class="pm-shots">
         <h4>산출물 <span>눌러서 크게 보기</span></h4>
-        <figure class="shot-figure"><a href="assets/projects/more-igaworks-native-1.jpg" target="_blank" rel="noopener" aria-label="광고 타입별 상세 흐름도 크게 보기"><img src="assets/projects/more-igaworks-native-1.jpg" alt="SSP 네이티브 광고 타입 - 광고 타입별 상세 흐름도" width="527" height="761"></a><figcaption>광고 타입별 상세 흐름도</figcaption></figure>
-        <figure class="shot-figure"><a href="assets/projects/more-igaworks-native-2.jpg" target="_blank" rel="noopener" aria-label="백오피스 화면 설계 크게 보기"><img src="assets/projects/more-igaworks-native-2.jpg" alt="SSP 네이티브 광고 타입 - 백오피스 화면 설계" width="1167" height="269"></a><figcaption>백오피스 화면 설계</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-native-1.jpg" target="_blank" rel="noopener" aria-label="광고 타입별 상세 흐름도 크게 보기"><img src="assets/projects/more-igaworks-native-1.jpg" alt="SSP 네이티브 광고 타입 - 광고 타입별 상세 흐름도" width="527" height="761" style="--w:527;--h:761" decoding="sync"></a><figcaption>광고 타입별 상세 흐름도</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-native-2.jpg" target="_blank" rel="noopener" aria-label="백오피스 화면 설계 크게 보기"><img src="assets/projects/more-igaworks-native-2.jpg" alt="SSP 네이티브 광고 타입 - 백오피스 화면 설계" width="1167" height="269" style="--w:1167;--h:269" decoding="sync"></a><figcaption>백오피스 화면 설계</figcaption></figure>
       </div>
     </template>
     <template id="m-igaworks-campaign">
@@ -1027,8 +1027,8 @@
       </dl>
       <div class="pm-shots">
         <h4>산출물 <span>눌러서 크게 보기</span></h4>
-        <figure class="shot-figure"><a href="assets/projects/more-igaworks-campaign-1.jpg" target="_blank" rel="noopener" aria-label="이벤트 페이지 및 운영툴 스토리보드 크게 보기"><img src="assets/projects/more-igaworks-campaign-1.jpg" alt="신규 캠페인 유형 - 이벤트 페이지 및 운영툴 스토리보드" width="1400" height="1566"></a><figcaption>이벤트 페이지 및 운영툴 스토리보드</figcaption></figure>
-        <figure class="shot-figure"><a href="assets/projects/more-igaworks-campaign-2.jpg" target="_blank" rel="noopener" aria-label="이벤트 페이지 시안 비교 및 확정안 크게 보기"><img src="assets/projects/more-igaworks-campaign-2.jpg" alt="신규 캠페인 유형 - 이벤트 페이지 시안 비교 및 확정안" width="1012" height="796"></a><figcaption>이벤트 페이지 시안 비교 및 확정안</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-campaign-1.jpg" target="_blank" rel="noopener" aria-label="이벤트 페이지 및 운영툴 스토리보드 크게 보기"><img src="assets/projects/more-igaworks-campaign-1.jpg" alt="신규 캠페인 유형 - 이벤트 페이지 및 운영툴 스토리보드" width="1400" height="1566" style="--w:1400;--h:1566" decoding="sync"></a><figcaption>이벤트 페이지 및 운영툴 스토리보드</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-campaign-2.jpg" target="_blank" rel="noopener" aria-label="이벤트 페이지 시안 비교 및 확정안 크게 보기"><img src="assets/projects/more-igaworks-campaign-2.jpg" alt="신규 캠페인 유형 - 이벤트 페이지 시안 비교 및 확정안" width="1012" height="796" style="--w:1012;--h:796" decoding="sync"></a><figcaption>이벤트 페이지 시안 비교 및 확정안</figcaption></figure>
       </div>
     </template>
     <template id="m-cizion-discovery">
@@ -1043,8 +1043,8 @@
       <a class="pm-link" href="https://www.sisain.co.kr/news/articleView.html?idxno=46800" target="_blank" rel="noopener">적용 사이트 보기 (시사IN) ↗</a>
       <div class="pm-shots">
         <h4>산출물 <span>눌러서 크게 보기</span></h4>
-        <figure class="shot-figure"><a href="assets/projects/more-cizion-discovery-1.jpg" target="_blank" rel="noopener" aria-label="상품 포지셔닝 크게 보기"><img src="assets/projects/more-cizion-discovery-1.jpg" alt="콘텐츠 디스커버리 광고 상품 - 상품 포지셔닝" width="678" height="852"></a><figcaption>상품 포지셔닝</figcaption></figure>
-        <figure class="shot-figure"><a href="assets/projects/more-cizion-discovery-2.jpg" target="_blank" rel="noopener" aria-label="위젯 UI 설계 (기사·댓글 영역은 흐림 처리) 크게 보기"><img src="assets/projects/more-cizion-discovery-2.jpg" alt="콘텐츠 디스커버리 광고 상품 - 위젯 UI 설계 (기사·댓글 영역은 흐림 처리)" width="944" height="527"></a><figcaption>위젯 UI 설계 (기사·댓글 영역은 흐림 처리)</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-discovery-1.jpg" target="_blank" rel="noopener" aria-label="상품 포지셔닝 크게 보기"><img src="assets/projects/more-cizion-discovery-1.jpg" alt="콘텐츠 디스커버리 광고 상품 - 상품 포지셔닝" width="678" height="852" style="--w:678;--h:852" decoding="sync"></a><figcaption>상품 포지셔닝</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-discovery-2.jpg" target="_blank" rel="noopener" aria-label="위젯 UI 설계 (기사·댓글 영역은 흐림 처리) 크게 보기"><img src="assets/projects/more-cizion-discovery-2.jpg" alt="콘텐츠 디스커버리 광고 상품 - 위젯 UI 설계 (기사·댓글 영역은 흐림 처리)" width="944" height="527" style="--w:944;--h:527" decoding="sync"></a><figcaption>위젯 UI 설계 (기사·댓글 영역은 흐림 처리)</figcaption></figure>
       </div>
     </template>
     <template id="m-cizion-influencer">
@@ -1058,9 +1058,9 @@
       </dl>
       <div class="pm-shots">
         <h4>산출물 <span>눌러서 크게 보기</span></h4>
-        <figure class="shot-figure"><a href="assets/projects/more-cizion-influencer-1.jpg" target="_blank" rel="noopener" aria-label="캠페인 목록 크게 보기"><img src="assets/projects/more-cizion-influencer-1.jpg" alt="인플루언서 마케팅 플랫폼 (프로토타입) - 캠페인 목록" width="1159" height="554"></a><figcaption>캠페인 목록</figcaption></figure>
-        <figure class="shot-figure"><a href="assets/projects/more-cizion-influencer-2.jpg" target="_blank" rel="noopener" aria-label="캠페인 생성: 기본 정보 및 노출 채널 선택 크게 보기"><img src="assets/projects/more-cizion-influencer-2.jpg" alt="인플루언서 마케팅 플랫폼 (프로토타입) - 캠페인 생성: 기본 정보 및 노출 채널 선택" width="1142" height="1034"></a><figcaption>캠페인 생성: 기본 정보 및 노출 채널 선택</figcaption></figure>
-        <figure class="shot-figure"><a href="assets/projects/more-cizion-influencer-3.jpg" target="_blank" rel="noopener" aria-label="캠페인 생성: 콘텐츠 요구 가이드라인 설정 크게 보기"><img src="assets/projects/more-cizion-influencer-3.jpg" alt="인플루언서 마케팅 플랫폼 (프로토타입) - 캠페인 생성: 콘텐츠 요구 가이드라인 설정" width="879" height="882"></a><figcaption>캠페인 생성: 콘텐츠 요구 가이드라인 설정</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-influencer-1.jpg" target="_blank" rel="noopener" aria-label="캠페인 목록 크게 보기"><img src="assets/projects/more-cizion-influencer-1.jpg" alt="인플루언서 마케팅 플랫폼 (프로토타입) - 캠페인 목록" width="1159" height="554" style="--w:1159;--h:554" decoding="sync"></a><figcaption>캠페인 목록</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-influencer-2.jpg" target="_blank" rel="noopener" aria-label="캠페인 생성: 기본 정보 및 노출 채널 선택 크게 보기"><img src="assets/projects/more-cizion-influencer-2.jpg" alt="인플루언서 마케팅 플랫폼 (프로토타입) - 캠페인 생성: 기본 정보 및 노출 채널 선택" width="1142" height="1034" style="--w:1142;--h:1034" decoding="sync"></a><figcaption>캠페인 생성: 기본 정보 및 노출 채널 선택</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-influencer-3.jpg" target="_blank" rel="noopener" aria-label="캠페인 생성: 콘텐츠 요구 가이드라인 설정 크게 보기"><img src="assets/projects/more-cizion-influencer-3.jpg" alt="인플루언서 마케팅 플랫폼 (프로토타입) - 캠페인 생성: 콘텐츠 요구 가이드라인 설정" width="879" height="882" style="--w:879;--h:882" decoding="sync"></a><figcaption>캠페인 생성: 콘텐츠 요구 가이드라인 설정</figcaption></figure>
       </div>
     </template>
     <template id="m-cizion-admin">
@@ -1074,7 +1074,7 @@
       </dl>
       <div class="pm-shots">
         <h4>산출물 <span>눌러서 크게 보기</span></h4>
-        <figure class="shot-figure"><a href="assets/projects/more-cizion-admin-1.jpg" target="_blank" rel="noopener" aria-label="광고 관리 화면 크게 보기"><img src="assets/projects/more-cizion-admin-1.jpg" alt="내부 광고 운영 어드민 - 광고 관리 화면" width="966" height="651"></a><figcaption>광고 관리 화면</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-admin-1.jpg" target="_blank" rel="noopener" aria-label="광고 관리 화면 크게 보기"><img src="assets/projects/more-cizion-admin-1.jpg" alt="내부 광고 운영 어드민 - 광고 관리 화면" width="966" height="651" style="--w:966;--h:651" decoding="sync"></a><figcaption>광고 관리 화면</figcaption></figure>
       </div>
     </template>
     <template id="m-cizion-report">
@@ -1088,8 +1088,8 @@
       </dl>
       <div class="pm-shots">
         <h4>산출물 <span>눌러서 크게 보기</span></h4>
-        <figure class="shot-figure"><a href="assets/projects/more-cizion-report-1.jpg" target="_blank" rel="noopener" aria-label="캠페인 요약 페이지 (광고주명·수치는 흐림 처리) 크게 보기"><img src="assets/projects/more-cizion-report-1.jpg" alt="광고주 데일리 리포트 대시보드 - 캠페인 요약 페이지 (광고주명·수치는 흐림 처리)" width="586" height="670"></a><figcaption>캠페인 요약 페이지 (광고주명·수치는 흐림 처리)</figcaption></figure>
-        <figure class="shot-figure"><a href="assets/projects/more-cizion-report-2.jpg" target="_blank" rel="noopener" aria-label="기간별 데이터 조회 크게 보기"><img src="assets/projects/more-cizion-report-2.jpg" alt="광고주 데일리 리포트 대시보드 - 기간별 데이터 조회" width="618" height="670"></a><figcaption>기간별 데이터 조회</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-report-1.jpg" target="_blank" rel="noopener" aria-label="캠페인 요약 페이지 (광고주명·수치는 흐림 처리) 크게 보기"><img src="assets/projects/more-cizion-report-1.jpg" alt="광고주 데일리 리포트 대시보드 - 캠페인 요약 페이지 (광고주명·수치는 흐림 처리)" width="586" height="670" style="--w:586;--h:670" decoding="sync"></a><figcaption>캠페인 요약 페이지 (광고주명·수치는 흐림 처리)</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-report-2.jpg" target="_blank" rel="noopener" aria-label="기간별 데이터 조회 크게 보기"><img src="assets/projects/more-cizion-report-2.jpg" alt="광고주 데일리 리포트 대시보드 - 기간별 데이터 조회" width="618" height="670" style="--w:618;--h:670" decoding="sync"></a><figcaption>기간별 데이터 조회</figcaption></figure>
       </div>
     </template>
   </div>
@@ -1165,6 +1165,14 @@
       if (!modal || !modal.showModal) return;
       var body = modal.querySelector('.pm-content');
       cards.forEach(function (card) {
+        // 누르기 직전(마우스 올림·터치·포커스)에 이미지를 미리 불러온다
+        ['pointerenter', 'touchstart', 'focus'].forEach(function (type) {
+          card.addEventListener(type, function () {
+            var tpl = document.getElementById(card.dataset.modal);
+            if (!tpl) return;
+            tpl.content.querySelectorAll('.pm-shots img').forEach(function (img) { new Image().src = img.getAttribute('src'); });
+          }, { once: true, passive: true });
+        });
         card.addEventListener('click', function () {
           var tpl = document.getElementById(card.dataset.modal);
           if (!tpl) return;
