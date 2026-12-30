@@ -328,24 +328,34 @@
     .more-item:hover::after { background: var(--accent); color: var(--bg); }
     .more-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     #project-modal {
-      width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 28px 28px 24px; overflow: auto;
+      width: min(720px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 28px 28px 24px; overflow: auto;
       border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--text);
-      box-shadow: 0 24px 60px -20px rgba(10, 15, 30, .45);
+      box-shadow: 0 24px 60px -20px rgba(10, 15, 30, .45); scrollbar-width: thin; scrollbar-color: var(--text-muted) transparent;
     }
     #project-modal::backdrop { background: rgba(10, 12, 18, .45); backdrop-filter: blur(2px); }
     #project-modal[open] { animation: pm-in .2s ease-out; }
     @keyframes pm-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     .pm-close {
-      position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border: 0; border-radius: 8px;
-      background: transparent; color: var(--text-muted); font-size: 22px; line-height: 1; cursor: pointer;
+      position: sticky; top: 0; z-index: 1; float: right; margin: -14px -14px 0 0; width: 32px; height: 32px; border: 0; border-radius: 8px;
+      background: var(--bg); color: var(--text-muted); font-size: 22px; line-height: 1; cursor: pointer;
     }
     .pm-close:hover { background: var(--surface); color: var(--text); }
     .pm-company { font-size: 12.5px; font-weight: 600; color: var(--accent); }
     .pm-title { margin-top: 4px; padding-right: 32px; font-size: 19px; font-weight: 700; line-height: 1.45; }
     .pm-meta { margin-top: 4px; font-size: 13px; color: var(--text-muted); }
+    .pm-lead { margin-top: 12px; font-size: 15px; font-weight: 600; line-height: 1.6; word-break: keep-all; }
     .pm-body { margin: 18px 0 0; padding-top: 16px; border-top: 1px dashed var(--line); display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px 14px; font-size: 14.5px; }
     .pm-body dt { font-size: 13px; font-weight: 600; color: var(--text-muted); padding-top: 1px; }
     .pm-body dd { margin: 0; color: var(--text-sub); }
+    .pm-shots { margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--line); }
+    .pm-shots h4 { font-size: 14px; font-weight: 700; }
+    .pm-shots h4 span { margin-left: 6px; font-size: 12.5px; font-weight: 500; color: var(--text-muted); }
+    .pm-shots .shot-figure { margin: 12px 0 0; }
+    .pm-shots .shot-figure + .shot-figure { margin-top: 22px; }
+    .pm-shots figcaption { text-align: center; }
+    .pm-shots a { display: block; border-radius: 8px; cursor: zoom-in; }
+    .pm-shots a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pm-shots img { width: auto; max-width: 100%; max-height: 460px; margin: 0 auto; }
     .pm-link { display: inline-block; margin-top: 18px; font-size: 13px; font-weight: 600; color: var(--accent); }
     .pm-link:hover { text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 720px) {
@@ -639,6 +649,12 @@
                 </figure>
                 </details>
             </article>
+            <div id="career-kakaopay-more" class="more-projects">
+              <h5>그 밖의 프로젝트 <span class="more-count">1</span></h5>
+              <div class="more-list">
+                <button type="button" class="more-item" data-modal="m-kakaopay-inventory"><span class="more-text"><span class="more-title">광고 인벤토리 관리 플랫폼</span></span></button>
+              </div>
+            </div>
           </div>
         </div>
       </article>
@@ -769,12 +785,13 @@
                 </details>
             </article>
             <div id="career-igaworks-more" class="more-projects">
-              <h5>그 밖의 프로젝트 <span class="more-count">5</span></h5>
+              <h5>그 밖의 프로젝트 <span class="more-count">6</span></h5>
               <div class="more-list">
                 <button type="button" class="more-item" data-modal="m-igaworks-sdk"><span class="more-text"><span class="more-title">OfferWall SDK 리뉴얼</span></span></button>
                 <button type="button" class="more-item" data-modal="m-igaworks-cs"><span class="more-text"><span class="more-title">오퍼월 CS 대량 처리</span></span></button>
                 <button type="button" class="more-item" data-modal="m-igaworks-cpa"><span class="more-text"><span class="more-title">CPA 광고 상품</span></span></button>
                 <button type="button" class="more-item" data-modal="m-igaworks-widget"><span class="more-text"><span class="more-title">위젯형 광고 상품</span></span></button>
+                <button type="button" class="more-item" data-modal="m-igaworks-native"><span class="more-text"><span class="more-title">SSP 네이티브 광고 타입</span></span></button>
                 <button type="button" class="more-item" data-modal="m-igaworks-campaign"><span class="more-text"><span class="more-title">신규 캠페인 유형</span></span></button>
               </div>
             </div>
@@ -797,7 +814,7 @@
             <ul class="company-duties">
               <li>약 1,000개 언론사·커뮤니티 지면의 광고 네트워크 운영 총괄, 반기 광고 매출 550% 성장</li>
               <li>자체 SSP(LAP) MVP 및 콘텐츠 디스커버리 광고 상품 기획</li>
-              <li>디지털 광고 AE: 페이스북·구글·네이티브 미디어 믹스 제안 및 집행</li>
+              <li>디지털 광고 AE: 페이스북·구글·네이티브 미디어 믹스 제안 및 집행 (SNS 광고 평균 CTR 4.5%·CVR 5.3%, DA 광고 평균 CTR 0.3%·CVR 20.7%)</li>
             </ul>
           </div>
 
@@ -902,97 +919,178 @@
   <!-- ========== S05-footer : 연락처 · 최종 수정일 ========== -->
   <footer id="sec-footer" data-section="S05-footer">
     <div class="wrap">
-      <p id="footer-updated">최종 수정 2026.12.30</p>
+      <p id="footer-updated">최종 수정 2026.12.31</p>
     </div>
   </footer>
 
-  <!-- ========== 그 밖의 프로젝트 모달 (카드 data-modal = template id, 카드의 한 줄 설명은 template 의 개요를 그대로 표시) ========== -->
+  <!-- ========== 그 밖의 프로젝트 모달 (카드 data-modal = template id, 카드의 한 줄 설명은 template 의 .pm-lead 를 그대로 표시) ========== -->
   <dialog id="project-modal" aria-labelledby="pm-title">
     <button type="button" class="pm-close" aria-label="닫기">×</button>
     <div class="pm-content"></div>
   </dialog>
   <div hidden>
+    <template id="m-kakaopay-inventory">
+      <p class="pm-company">카카오페이</p>
+      <h3 class="pm-title">광고 인벤토리 관리 플랫폼</h3>
+      <p class="pm-meta">백오피스 · 출시 · 기획 50% (BE 개발 시작 단계에 합류)</p>
+      <p class="pm-lead">전사에서 자주 쓰는 광고·콘텐츠 인벤토리 규격을 통일해 하나의 플랫폼에서 관리·제공하는 백오피스</p>
+      <dl class="pm-body">
+        <dt>배경</dt><dd><ul class="dot-list"><li>전사에서 콘텐츠·마케팅·광고를 게재할 때 자주 쓰는 주요 인벤토리 스키마를 규격화하고, 통일된 플랫폼에서 제공해 클라이언트 리소스 효율화</li></ul></dd>
+        <dt>한 일</dt><dd><ul class="dot-list"><li>스키마·구좌·페이지 등록 및 수정 등 필요 기능 정의와 어드민 화면 설계</li><li>인벤토리 규격(JSON Schema) 정의 및 사내 확산</li><li>휴먼에러 방지를 위한 JSON Schema 템플릿화(빌더) 기획</li><li>BE 기능 우선 출시에 따른 유관부서 협업 지원, 일정 관리·개발 F/U·QA 등 프로젝트 매니징</li></ul></dd>
+      </dl>
+    </template>
     <template id="m-igaworks-sdk">
       <p class="pm-company">애드팝콘</p>
       <h3 class="pm-title">OfferWall SDK 리뉴얼</h3>
       <p class="pm-meta">UI/UX · 출시 · 기획 100%</p>
+      <p class="pm-lead">OS별로 다르던 화면과 제휴사별로 흩어진 리포트를 통일한 오퍼월 SDK 리디자인</p>
       <dl class="pm-body">
-        <dt>개요</dt><dd>OS별로 다르던 화면과 제휴사별로 흩어진 리포트를 통일한 오퍼월 SDK 리디자인</dd>
-        <dt>한 일</dt><dd><ul class="dot-list"><li>와이어프레임·상세 로직 정의</li><li>리포트 데이터 규격 통일, 신규 적재 항목 정의</li></ul></dd>
+        <dt>배경</dt><dd><ul class="dot-list"><li>오퍼월 내 신규 상품·광고 타입이 늘면서 매체·상품과의 톤앤매너 통일과 UI 개편 필요</li><li>운영체제별로 다르던 화면(View)을 하나로 통일해 방문자 사용성 개선</li><li>제휴사 증가로 리포트 API가 파편화되어, 유사한 타입의 UI를 통합하면서 리포팅까지 통일</li></ul></dd>
+        <dt>한 일</dt><dd><ul class="dot-list"><li>유사 서비스 레퍼런스 리서치</li><li>와이어프레임 설계 및 상세 로직 정의</li><li>리포트 데이터 규격 통일</li><li>UI 개편·신규 상품 연동에 따른 신규 데이터 적재 항목 정의, 기존 데이터와의 정합 정리 및 샘플 데이터(raw data) 작성</li><li>개발·디자인 F/U</li></ul></dd>
       </dl>
+      <div class="pm-shots">
+        <h4>산출물 <span>눌러서 크게 보기</span></h4>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-sdk-1.jpg" target="_blank" rel="noopener" aria-label="와이어프레임 및 상세 로직 크게 보기"><img src="assets/projects/more-igaworks-sdk-1.jpg" alt="OfferWall SDK 리뉴얼 - 와이어프레임 및 상세 로직" width="515" height="1013"></a><figcaption>와이어프레임 및 상세 로직</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-sdk-2.jpg" target="_blank" rel="noopener" aria-label="리포트 데이터 항목 As-is / To-be 정의 크게 보기"><img src="assets/projects/more-igaworks-sdk-2.jpg" alt="OfferWall SDK 리뉴얼 - 리포트 데이터 항목 As-is / To-be 정의" width="1600" height="279"></a><figcaption>리포트 데이터 항목 As-is / To-be 정의</figcaption></figure>
+      </div>
     </template>
     <template id="m-igaworks-cs">
       <p class="pm-company">애드팝콘</p>
       <h3 class="pm-title">오퍼월 CS 대량 처리</h3>
       <p class="pm-meta">신규 기능 · 출시 · 기획 100%</p>
+      <p class="pm-lead">건별 수동 처리하던 S2S 매체 CS를 일괄 처리하는 기능</p>
       <dl class="pm-body">
-        <dt>개요</dt><dd>건별 수동 처리하던 S2S 매체 CS를 일괄 처리하는 기능</dd>
-        <dt>한 일</dt><dd><ul class="dot-list"><li>처리 서식·성공/실패 규칙 정의</li><li>대량 처리 알고리즘 정의, 운영툴 화면 설계</li></ul></dd>
+        <dt>배경</dt><dd><ul class="dot-list"><li>S2S 매체의 CS는 SDK로 직접 유입되지 않아 한 건씩 수동으로 처리해야 하는 번거로움 존재</li><li>S2S 매체에서 발생하는 전환이 많아 CS도 다량으로 발생</li><li>CS 담당자의 리소스를 줄이기 위해 대량 CS를 한 번에 처리하는 기능 필요</li></ul></dd>
+        <dt>한 일</dt><dd><ul class="dot-list"><li>CS 처리 서식과 키값별 성공·실패 케이스 로직 및 규칙 정의</li><li>입력된 키값에 따른 CS 대량 처리 알고리즘 정의</li><li>신규 운영툴 내 화면 설계 및 반영</li><li>개발 F/U</li></ul></dd>
       </dl>
+      <div class="pm-shots">
+        <h4>산출물 <span>눌러서 크게 보기</span></h4>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cs-1.jpg" target="_blank" rel="noopener" aria-label="CS 처리 서식 및 케이스별 규칙 크게 보기"><img src="assets/projects/more-igaworks-cs-1.jpg" alt="오퍼월 CS 대량 처리 - CS 처리 서식 및 케이스별 규칙" width="1400" height="566"></a><figcaption>CS 처리 서식 및 케이스별 규칙</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cs-2.jpg" target="_blank" rel="noopener" aria-label="대량 처리 알고리즘 크게 보기"><img src="assets/projects/more-igaworks-cs-2.jpg" alt="오퍼월 CS 대량 처리 - 대량 처리 알고리즘" width="2048" height="414"></a><figcaption>대량 처리 알고리즘</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cs-3.jpg" target="_blank" rel="noopener" aria-label="운영툴 화면 설계 크게 보기"><img src="assets/projects/more-igaworks-cs-3.jpg" alt="오퍼월 CS 대량 처리 - 운영툴 화면 설계" width="980" height="1121"></a><figcaption>운영툴 화면 설계</figcaption></figure>
+      </div>
     </template>
     <template id="m-igaworks-cpa">
       <p class="pm-company">애드팝콘</p>
       <h3 class="pm-title">CPA 광고 상품</h3>
       <p class="pm-meta">신규 광고 상품 · 출시 · 기획 100%</p>
+      <p class="pm-lead">오퍼월에 CPA 광고 상품을 추가해 매출 확대</p>
       <dl class="pm-body">
-        <dt>개요</dt><dd>오퍼월에 CPA 광고 상품을 추가해 매출 확대</dd>
-        <dt>한 일</dt><dd><ul class="dot-list"><li>UI·랜딩 로직 정의</li><li>신규 데이터 적재 항목, 어드민·매체 리포팅 기획</li></ul></dd>
+        <dt>배경</dt><dd><ul class="dot-list"><li>오퍼월 SDK에 노출할 수 있는 신규 광고 상품을 추가해 매출 상승 도모</li><li>관련 콘텐츠 물량을 제공할 수 있는 다양한 제휴처 발굴</li></ul></dd>
+        <dt>한 일</dt><dd><ul class="dot-list"><li>오퍼월 UI 설계 및 랜딩 페이지 내 로직 정의</li><li>오퍼월 신규 데이터 적재 항목 정의</li><li>어드민 및 매체용 리포팅 기획</li><li>QA 및 런칭</li></ul></dd>
       </dl>
+      <div class="pm-shots">
+        <h4>산출물 <span>눌러서 크게 보기</span></h4>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cpa-1.jpg" target="_blank" rel="noopener" aria-label="참여 유형별 User Flow 크게 보기"><img src="assets/projects/more-igaworks-cpa-1.jpg" alt="CPA 광고 상품 - 참여 유형별 User Flow" width="777" height="833"></a><figcaption>참여 유형별 User Flow</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cpa-2.jpg" target="_blank" rel="noopener" aria-label="화면별 스토리보드 및 로직 정의 크게 보기"><img src="assets/projects/more-igaworks-cpa-2.jpg" alt="CPA 광고 상품 - 화면별 스토리보드 및 로직 정의" width="1268" height="570"></a><figcaption>화면별 스토리보드 및 로직 정의</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-cpa-3.jpg" target="_blank" rel="noopener" aria-label="신규 데이터 적재 항목 정의 크게 보기"><img src="assets/projects/more-igaworks-cpa-3.jpg" alt="CPA 광고 상품 - 신규 데이터 적재 항목 정의" width="1400" height="496"></a><figcaption>신규 데이터 적재 항목 정의</figcaption></figure>
+      </div>
     </template>
     <template id="m-igaworks-widget">
       <p class="pm-company">애드팝콘</p>
       <h3 class="pm-title">위젯형 광고 상품</h3>
       <p class="pm-meta">신규 광고 상품 · 출시 · 기획 100%</p>
+      <p class="pm-lead">리워드형 중심의 상품 구성을 위젯형으로 확장</p>
       <dl class="pm-body">
-        <dt>개요</dt><dd>리워드형 중심의 상품 구성을 위젯형으로 확장</dd>
-        <dt>한 일</dt><dd><ul class="dot-list"><li>상품 UI·매체 커스텀 항목 정의</li><li>광고주 과금·매체비 구조 기획</li></ul></dd>
+        <dt>배경</dt><dd><ul class="dot-list"><li>리워드형에 고착되어 있던 광고 상품 유형을 확장해 추가 매출 발생 도모</li></ul></dd>
+        <dt>한 일</dt><dd><ul class="dot-list"><li>상품 UI 설계</li><li>매체가 직접 바꿀 수 있는 커스텀 항목 정의</li><li>광고주 과금 및 매체비 구조 기획</li><li>디자인·개발 F/U</li></ul></dd>
       </dl>
+      <div class="pm-shots">
+        <h4>산출물 <span>눌러서 크게 보기</span></h4>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-widget-1.jpg" target="_blank" rel="noopener" aria-label="위젯 UI 설계 크게 보기"><img src="assets/projects/more-igaworks-widget-1.jpg" alt="위젯형 광고 상품 - 위젯 UI 설계" width="1309" height="740"></a><figcaption>위젯 UI 설계</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-widget-2.jpg" target="_blank" rel="noopener" aria-label="매체 커스텀 항목 정의 크게 보기"><img src="assets/projects/more-igaworks-widget-2.jpg" alt="위젯형 광고 상품 - 매체 커스텀 항목 정의" width="1314" height="747"></a><figcaption>매체 커스텀 항목 정의</figcaption></figure>
+      </div>
+    </template>
+    <template id="m-igaworks-native">
+      <p class="pm-company">애드팝콘</p>
+      <h3 class="pm-title">SSP 네이티브 광고 타입</h3>
+      <p class="pm-meta">신규 광고 상품 · 출시 · 기획 80%</p>
+      <p class="pm-lead">기존 배너·전면 지면에 네이티브 광고를 함께 송출하는 SSP 신규 광고 타입</p>
+      <dl class="pm-body">
+        <dt>배경</dt><dd><ul class="dot-list"><li>기존 배너·전면 광고 placement에 규격화한 네이티브 광고 물량을 함께 송출해 광고 수익 극대화</li><li>노출률(imp-rate)과 eCPM 상승 기대</li></ul></dd>
+        <dt>한 일</dt><dd><ul class="dot-list"><li>기존 및 신규 광고 타입의 Work Flow 정의</li><li>프로젝트 핵심 지표(key metric) 정의</li><li>백오피스 내 기능 구현 화면 설계</li></ul></dd>
+      </dl>
+      <div class="pm-shots">
+        <h4>산출물 <span>눌러서 크게 보기</span></h4>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-native-1.jpg" target="_blank" rel="noopener" aria-label="광고 타입별 상세 흐름도 크게 보기"><img src="assets/projects/more-igaworks-native-1.jpg" alt="SSP 네이티브 광고 타입 - 광고 타입별 상세 흐름도" width="527" height="761"></a><figcaption>광고 타입별 상세 흐름도</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-native-2.jpg" target="_blank" rel="noopener" aria-label="백오피스 화면 설계 크게 보기"><img src="assets/projects/more-igaworks-native-2.jpg" alt="SSP 네이티브 광고 타입 - 백오피스 화면 설계" width="1167" height="269"></a><figcaption>백오피스 화면 설계</figcaption></figure>
+      </div>
     </template>
     <template id="m-igaworks-campaign">
       <p class="pm-company">애드팝콘</p>
       <h3 class="pm-title">신규 캠페인 유형</h3>
       <p class="pm-meta">신규 광고 상품 · 출시 · 기획 100%</p>
+      <p class="pm-lead">광고주 니즈에 맞춘 오퍼월 신규 캠페인 유형 추가</p>
       <dl class="pm-body">
-        <dt>개요</dt><dd>광고주 니즈에 맞춘 오퍼월 신규 캠페인 유형 추가</dd>
-        <dt>한 일</dt><dd><ul class="dot-list"><li>유형별 이벤트 페이지 로직 정의</li><li>백오피스 기능 정의, QA·런칭</li></ul></dd>
+        <dt>배경</dt><dd><ul class="dot-list"><li>광고주 니즈에 따라 오퍼월 SDK에 노출할 수 있는 신규 캠페인 유형을 추가해 매출 상승 도모</li></ul></dd>
+        <dt>한 일</dt><dd><ul class="dot-list"><li>캠페인 유형별 이벤트 페이지 내 로직 정의 및 기획</li><li>관련 백오피스 추가 기능 정의 및 기획</li><li>개발·디자인 F/U</li><li>QA 및 런칭</li></ul></dd>
       </dl>
+      <div class="pm-shots">
+        <h4>산출물 <span>눌러서 크게 보기</span></h4>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-campaign-1.jpg" target="_blank" rel="noopener" aria-label="이벤트 페이지 및 운영툴 스토리보드 크게 보기"><img src="assets/projects/more-igaworks-campaign-1.jpg" alt="신규 캠페인 유형 - 이벤트 페이지 및 운영툴 스토리보드" width="1400" height="1566"></a><figcaption>이벤트 페이지 및 운영툴 스토리보드</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-igaworks-campaign-2.jpg" target="_blank" rel="noopener" aria-label="이벤트 페이지 시안 비교 및 확정안 크게 보기"><img src="assets/projects/more-igaworks-campaign-2.jpg" alt="신규 캠페인 유형 - 이벤트 페이지 시안 비교 및 확정안" width="1012" height="796"></a><figcaption>이벤트 페이지 시안 비교 및 확정안</figcaption></figure>
+      </div>
     </template>
     <template id="m-cizion-discovery">
       <p class="pm-company">시지온</p>
       <h3 class="pm-title">콘텐츠 디스커버리 광고 상품</h3>
       <p class="pm-meta">신규 광고 상품 · 출시 (ver.0.5) · 기획 100%</p>
+      <p class="pm-lead">자사 댓글 데이터를 활용한 콘텐츠 추천·네이티브 광고 상품으로 신규 광고 영역 확보</p>
       <dl class="pm-body">
-        <dt>개요</dt><dd>자사 댓글 데이터를 활용한 콘텐츠 추천·네이티브 광고 상품으로 신규 광고 영역 확보</dd>
-        <dt>한 일</dt><dd><ul class="dot-list"><li>시장 조사·포지셔닝, 상품 전략 수립</li><li>콘텐츠 노출 정책, 위젯 UI 기획</li></ul></dd>
+        <dt>배경</dt><dd><ul class="dot-list"><li>보유한 DA 영역만으로는 매출 향상에 한계가 있어, 자사 서비스(라이브리)의 댓글 데이터를 도입한 신규 광고 상품으로 추가 광고 영역과 매출 확보</li><li>댓글 데이터를 활용해 사용자 주목도와 사이트 리텐션 상승 기대</li></ul></dd>
+        <dt>한 일</dt><dd><ul class="dot-list"><li>시장 현황 조사, 상품 포지셔닝 및 WBS 수립</li><li>신규 광고 상품 아이데이션 및 전략 수립</li><li>매체 콘텐츠 노출 정책 수립</li><li>위젯 노출 UI 기획</li><li>개발·디자인 F/U</li></ul></dd>
       </dl>
       <a class="pm-link" href="https://www.sisain.co.kr/news/articleView.html?idxno=46800" target="_blank" rel="noopener">적용 사이트 보기 (시사IN) ↗</a>
+      <div class="pm-shots">
+        <h4>산출물 <span>눌러서 크게 보기</span></h4>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-discovery-1.jpg" target="_blank" rel="noopener" aria-label="상품 포지셔닝 크게 보기"><img src="assets/projects/more-cizion-discovery-1.jpg" alt="콘텐츠 디스커버리 광고 상품 - 상품 포지셔닝" width="678" height="852"></a><figcaption>상품 포지셔닝</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-discovery-2.jpg" target="_blank" rel="noopener" aria-label="위젯 UI 설계 (기사·댓글 영역은 흐림 처리) 크게 보기"><img src="assets/projects/more-cizion-discovery-2.jpg" alt="콘텐츠 디스커버리 광고 상품 - 위젯 UI 설계 (기사·댓글 영역은 흐림 처리)" width="944" height="527"></a><figcaption>위젯 UI 설계 (기사·댓글 영역은 흐림 처리)</figcaption></figure>
+      </div>
     </template>
     <template id="m-cizion-influencer">
       <p class="pm-company">시지온</p>
       <h3 class="pm-title">인플루언서 마케팅 플랫폼 (프로토타입)</h3>
       <p class="pm-meta">프로토타입 · 미출시 · 기획 70%</p>
+      <p class="pm-lead">인플루언서 후기 콘텐츠를 큐레이션·DA 구좌·SNS 광고와 묶은 패키지 상품 기획</p>
       <dl class="pm-body">
-        <dt>개요</dt><dd>인플루언서 후기 콘텐츠를 큐레이션·DA 구좌·SNS 광고와 묶은 패키지 상품 기획</dd>
-        <dt>한 일</dt><dd><ul class="dot-list"><li>패키지 상품 아이데이션</li><li>캠페인 등록 화면 프로토타입 구현 (Data Studio)</li></ul></dd>
+        <dt>배경</dt><dd><ul class="dot-list"><li>인플루언서 후기 콘텐츠를 활용하는 자사 커머스 솔루션(Attractt Review)의 콘텐츠를 2차 가공해 활용</li><li>광고주 홈페이지 내 콘텐츠 큐레이션, 내부 DA 광고 구좌, SNS 광고 대행을 패키지 상품으로 판매하는 플랫폼 구상</li><li>X2E 모델 구상</li></ul></dd>
+        <dt>한 일</dt><dd><ul class="dot-list"><li>패키지 상품 아이데이션</li><li>광고주 상품 정보, 콘텐츠 요구 가이드라인, 콘텐츠 큐레이션 선택 등 캠페인 등록 화면 프로토타입 구현</li><li>Data Studio를 활용해 광고주 화면에 필요한 기능 시각화</li></ul></dd>
       </dl>
+      <div class="pm-shots">
+        <h4>산출물 <span>눌러서 크게 보기</span></h4>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-influencer-1.jpg" target="_blank" rel="noopener" aria-label="캠페인 목록 크게 보기"><img src="assets/projects/more-cizion-influencer-1.jpg" alt="인플루언서 마케팅 플랫폼 (프로토타입) - 캠페인 목록" width="1159" height="554"></a><figcaption>캠페인 목록</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-influencer-2.jpg" target="_blank" rel="noopener" aria-label="캠페인 생성: 기본 정보 및 노출 채널 선택 크게 보기"><img src="assets/projects/more-cizion-influencer-2.jpg" alt="인플루언서 마케팅 플랫폼 (프로토타입) - 캠페인 생성: 기본 정보 및 노출 채널 선택" width="1142" height="1034"></a><figcaption>캠페인 생성: 기본 정보 및 노출 채널 선택</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-influencer-3.jpg" target="_blank" rel="noopener" aria-label="캠페인 생성: 콘텐츠 요구 가이드라인 설정 크게 보기"><img src="assets/projects/more-cizion-influencer-3.jpg" alt="인플루언서 마케팅 플랫폼 (프로토타입) - 캠페인 생성: 콘텐츠 요구 가이드라인 설정" width="879" height="882"></a><figcaption>캠페인 생성: 콘텐츠 요구 가이드라인 설정</figcaption></figure>
+      </div>
     </template>
     <template id="m-cizion-admin">
       <p class="pm-company">시지온</p>
       <h3 class="pm-title">내부 광고 운영 어드민</h3>
       <p class="pm-meta">백오피스 · 출시 · 기획·운영 100%</p>
+      <p class="pm-lead">개발팀이 쿼리로 처리하던 광고 운영 이슈를 어드민으로 전환</p>
       <dl class="pm-body">
-        <dt>개요</dt><dd>개발팀이 쿼리로 처리하던 광고 운영 이슈를 어드민으로 전환</dd>
-        <dt>한 일</dt><dd><ul class="dot-list"><li>약 1,000개 인벤토리 운영용 CRUD 기능 정의</li><li>기능·컬럼 리스트업, 와이어프레임 작성</li></ul></dd>
+        <dt>배경</dt><dd><ul class="dot-list"><li>광고 운영 이슈가 생길 때마다 개발팀이 건건이 쿼리문으로 DB를 직접 수정하던 프로세스에서 탈피</li><li>운영 업무의 효율 향상</li></ul></dd>
+        <dt>한 일</dt><dd><ul class="dot-list"><li>약 1,000개 광고 인벤토리를 쉽게 운영할 수 있는 CRUD 중심 기능 정의</li><li>필요 기능 및 컬럼 리스트업, 와이어프레임 작성</li></ul></dd>
       </dl>
+      <div class="pm-shots">
+        <h4>산출물 <span>눌러서 크게 보기</span></h4>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-admin-1.jpg" target="_blank" rel="noopener" aria-label="광고 관리 화면 크게 보기"><img src="assets/projects/more-cizion-admin-1.jpg" alt="내부 광고 운영 어드민 - 광고 관리 화면" width="966" height="651"></a><figcaption>광고 관리 화면</figcaption></figure>
+      </div>
     </template>
     <template id="m-cizion-report">
       <p class="pm-company">시지온</p>
       <h3 class="pm-title">광고주 데일리 리포트 대시보드</h3>
       <p class="pm-meta">리포트 화면 · 출시 · 기획 80% · 운영 100%</p>
+      <p class="pm-lead">엑셀로 주던 광고주 데일리 리포트를 Data Studio 대시보드로 전환</p>
       <dl class="pm-body">
-        <dt>개요</dt><dd>엑셀로 주던 광고주 데일리 리포트를 Data Studio 대시보드로 전환</dd>
-        <dt>한 일</dt><dd><ul class="dot-list"><li>캠페인 요약·기간·매체·소재별 데이터 시각화</li></ul></dd>
+        <dt>배경</dt><dd><ul class="dot-list"><li>미디어 믹스 광고 대행 시 엑셀로 제공하던 데일리 리포트를 광고주가 더 편하고 명확하게 파악할 수 있도록 개선</li></ul></dd>
+        <dt>한 일</dt><dd><ul class="dot-list"><li>캠페인 요약, 광고 기간별, 채널(매체)별, 콘텐츠(소재)별 데이터 시각화 및 리스트업</li><li>기간·채널을 골라 볼 수 있는 조회 화면 구현 (Data Studio)</li></ul></dd>
       </dl>
+      <div class="pm-shots">
+        <h4>산출물 <span>눌러서 크게 보기</span></h4>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-report-1.jpg" target="_blank" rel="noopener" aria-label="캠페인 요약 페이지 (광고주명·수치는 흐림 처리) 크게 보기"><img src="assets/projects/more-cizion-report-1.jpg" alt="광고주 데일리 리포트 대시보드 - 캠페인 요약 페이지 (광고주명·수치는 흐림 처리)" width="586" height="670"></a><figcaption>캠페인 요약 페이지 (광고주명·수치는 흐림 처리)</figcaption></figure>
+        <figure class="shot-figure"><a href="assets/projects/more-cizion-report-2.jpg" target="_blank" rel="noopener" aria-label="기간별 데이터 조회 크게 보기"><img src="assets/projects/more-cizion-report-2.jpg" alt="광고주 데일리 리포트 대시보드 - 기간별 데이터 조회" width="618" height="670"></a><figcaption>기간별 데이터 조회</figcaption></figure>
+      </div>
     </template>
   </div>
 
@@ -1050,16 +1148,16 @@
       sync();
     })();
 
-    // 그 밖의 프로젝트 카드: 모달의 개요를 한 줄 설명으로 표시, 클릭 → 요약 모달
+    // 그 밖의 프로젝트 카드: 모달의 .pm-lead 를 한 줄 설명으로 표시, 클릭 → 요약 모달
     (function () {
       var cards = document.querySelectorAll('.more-item[data-modal]');
       cards.forEach(function (card) {
         var tpl = document.getElementById(card.dataset.modal);
-        var overview = tpl && tpl.content.querySelector('.pm-body dd');
-        if (!overview) return;
+        var lead = tpl && tpl.content.querySelector('.pm-lead');
+        if (!lead) return;
         var desc = document.createElement('span');
         desc.className = 'more-desc';
-        desc.textContent = overview.textContent;
+        desc.textContent = lead.textContent;
         card.querySelector('.more-text').appendChild(desc);
       });
 
@@ -1075,6 +1173,7 @@
           var title = body.querySelector('.pm-title');
           if (title) title.id = 'pm-title';
           modal.showModal();
+          modal.scrollTop = 0;
         });
       });
       modal.querySelector('.pm-close').addEventListener('click', function () { modal.close(); });
