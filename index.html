@@ -274,8 +274,10 @@
     .metric { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 6px; background: var(--surface); color: var(--text); }
     .project .metric, .project .mini-table th, .project figure.flow-figure { background: var(--bg); }
     .metric b { color: var(--accent); }
-    .more-projects { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: start; padding: 14px 4px 0; }
-    .more-projects h5 { margin: 0; padding-top: 5px; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    .more-projects { padding-top: 20px; }
+    .more-projects h5 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: var(--text); }
+    .more-projects h5 .more-count { margin-left: 4px; color: var(--accent); }
+    .more-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
     /* 접이식 산출물 */
     .fig-toggle { margin-top: 16px; }
@@ -309,11 +311,22 @@
     .project.is-evidence { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 
     /* ---------- 그 밖의 프로젝트 모달 ---------- */
-    .chip-btn { font-family: inherit; color: var(--text); background: var(--bg); cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
-    .chip-btn::after { content: "+"; margin-left: 6px; font-weight: 700; color: var(--text-muted); }
-    .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .chip-btn:hover::after { color: var(--accent); }
-    .chip-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .more-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; padding: 16px 18px; text-align: left;
+      font-family: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      cursor: pointer; transition: border-color .15s, background .15s;
+    }
+    .more-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .more-text { min-width: 0; word-break: keep-all; }
+    .more-title { display: block; font-size: 15px; font-weight: 600; line-height: 1.45; }
+    .more-desc { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.55; color: var(--text-sub); }
+    .more-item::after {
+      content: "+"; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+      font-size: 17px; font-weight: 600; line-height: 1; background: var(--accent-soft); color: var(--accent); transition: background .15s, color .15s;
+    }
+    .more-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .more-item:hover::after { background: var(--accent); color: var(--bg); }
+    .more-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     #project-modal {
       width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 28px 28px 24px; overflow: auto;
       border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--text);
@@ -341,7 +354,7 @@
       .pm-body dd { margin-bottom: 10px; }
     }
     @media (prefers-reduced-motion: reduce) { #project-modal[open] { animation: none; } }
-    @media print { .chip-btn::after { content: none; } }
+    @media print { .more-item::after { content: none; } }
 
     /* ---------- 맨 위로 버튼 ---------- */
     #to-top {
@@ -369,7 +382,7 @@
       #intro-summary { font-size: 16px; }
       main section { padding-top: 56px; }
       .skills-grid { grid-template-columns: 1fr; }
-      .more-projects { grid-template-columns: 1fr; gap: 6px; }
+      .more-list { grid-template-columns: minmax(0, 1fr); }
       .company { grid-template-columns: 1fr; gap: 14px; }
       #to-top { right: 16px; bottom: 16px; }
       .project { padding: 18px; }
@@ -470,7 +483,7 @@
         <article id="skills-ai" class="skill-card">
           <p class="skill-num">04</p>
           <h3>AI 기능 기획</h3>
-          <p class="skill-evidence" data-evidence="career-kakaopay-p02 career-cjenm-p01">RAG+LLM 에이전트 기반 타겟조건 탐색·추천 기능 기획, AI 기반 CTR·VTR 최적화 광고 상품 출시</p>
+          <p class="skill-evidence" data-evidence="career-kakaopay-p02 career-cjenm-p01">RAG+LLM 에이전트 기반 타겟조건 탐색·추천 기능 기획·출시, AI 기반 CTR·VTR 최적화 광고 상품 출시</p>
         </article>
       </div>
     </section>
@@ -486,14 +499,14 @@
           <div id="career-kakaopay-summary">
             <div class="company-title">
               <h3 class="company-name">카카오페이</h3>
-              <p class="meta meta-role"><span>데이터그로스팀</span><span>플랫폼 PM</span></p>
+              <p class="meta meta-role"><span>데이터실 · 그로스플랫폼팀</span><span>플랫폼 PM</span></p>
             </div>
             <p class="meta"><span>2023.05 – 재직 중</span><span class="tenure">3년 7개월</span></p>
             <p class="company-scope"><span class="scope-label">담당</span><span>타겟팅 빌더 (Audience_list 부문) · CXM (타겟 세그먼트 플랫폼) · 실시간 타겟팅 플랫폼 · CMS</span></p>
             <ul class="company-duties">
               <li>타겟팅 플랫폼(CXM · 타겟서비스) 기획 및 운영</li>
               <li>셀프서브 타겟 빌더 '타겟서비스' 기획, 레거시 타겟 세그먼트 플랫폼 종료 및 신규 플랫폼 전환 로드맵 수립</li>
-              <li>자연어 기반 AI 타겟조건 탐색·추천 기능 기획 (개발 중)</li>
+              <li>자연어 기반 AI 타겟조건 탐색·추천 기능 기획·출시</li>
               <li>광고 인벤토리 관리 플랫폼 출시·고도화 (인벤토리 규격 JSON Schema 정의), CMS 운영 기획</li>
             </ul>
           </div>
@@ -556,8 +569,8 @@
               <div class="project-head">
                 <span class="tag">PM</span>
                 <div>
-                  <h4>AI 기반 타겟조건 탐색·추천 <span class="status">개발 중</span></h4>
-                  <p class="project-meta">상세 정책 및 기능 기획, 사용자 플로우, 운영 구조</p>
+                  <h4>AI 기반 타겟조건 탐색·추천</h4>
+                  <p class="project-meta">출시 · 상세 정책 및 기능 기획, 사용자 플로우, 운영 구조</p>
                 </div>
               </div>
               <dl id="career-kakaopay-p02-detail" class="project-detail">
@@ -590,7 +603,13 @@
                   </div>
                 </dd>
                 <dt>결과</dt>
-                <dd id="career-kakaopay-p02-result">개발 중. 조건 탐색 시간 단축과 BDA 쿼리 대리 작성 감소를 목표로 함</dd>
+                <dd id="career-kakaopay-p02-result">
+                  <ul class="dot-list">
+                    <li>자연어 한 문장으로 적합한 타겟조건을 추천받아 빌더에 바로 적용할 수 있는 AI 추천 기능 출시</li>
+                    <li>약 5만 개 타겟조건을 일일이 탐색하거나 BDA에게 쿼리 작성을 요청하지 않고도, 사용자가 직접 타겟을 구성할 수 있는 환경 마련</li>
+                    <li>추천하지 못한 요청은 로그로 쌓아 신규 필터 우선순위에 반영하고, F1 score로 추천 품질을 점검하며 지속 개선할 수 있는 운영 기반 확보</li>
+                  </ul>
+                </dd>
               </dl>
                 <details class="fig-toggle">
                   <summary>흐름도 보기</summary>
@@ -750,8 +769,14 @@
                 </details>
             </article>
             <div id="career-igaworks-more" class="more-projects">
-              <h5>그 밖의 프로젝트</h5>
-              <div class="chips"><button type="button" class="chip chip-btn" data-modal="m-igaworks-sdk">OfferWall SDK 리뉴얼</button><button type="button" class="chip chip-btn" data-modal="m-igaworks-cs">오퍼월 CS 대량 처리</button><button type="button" class="chip chip-btn" data-modal="m-igaworks-cpa">CPA 광고 상품</button><button type="button" class="chip chip-btn" data-modal="m-igaworks-widget">위젯형 광고 상품</button><button type="button" class="chip chip-btn" data-modal="m-igaworks-campaign">신규 캠페인 유형</button></div>
+              <h5>그 밖의 프로젝트 <span class="more-count">5</span></h5>
+              <div class="more-list">
+                <button type="button" class="more-item" data-modal="m-igaworks-sdk"><span class="more-text"><span class="more-title">OfferWall SDK 리뉴얼</span></span></button>
+                <button type="button" class="more-item" data-modal="m-igaworks-cs"><span class="more-text"><span class="more-title">오퍼월 CS 대량 처리</span></span></button>
+                <button type="button" class="more-item" data-modal="m-igaworks-cpa"><span class="more-text"><span class="more-title">CPA 광고 상품</span></span></button>
+                <button type="button" class="more-item" data-modal="m-igaworks-widget"><span class="more-text"><span class="more-title">위젯형 광고 상품</span></span></button>
+                <button type="button" class="more-item" data-modal="m-igaworks-campaign"><span class="more-text"><span class="more-title">신규 캠페인 유형</span></span></button>
+              </div>
             </div>
           </div>
         </div>
@@ -833,8 +858,13 @@
                 </details>
             </article>
             <div id="career-cizion-more" class="more-projects">
-              <h5>그 밖의 프로젝트</h5>
-              <div class="chips"><button type="button" class="chip chip-btn" data-modal="m-cizion-discovery">콘텐츠 디스커버리 광고 상품</button><button type="button" class="chip chip-btn" data-modal="m-cizion-influencer">인플루언서 마케팅 플랫폼 (프로토타입)</button><button type="button" class="chip chip-btn" data-modal="m-cizion-admin">내부 광고 운영 어드민</button><button type="button" class="chip chip-btn" data-modal="m-cizion-report">광고주 데일리 리포트 대시보드</button></div>
+              <h5>그 밖의 프로젝트 <span class="more-count">4</span></h5>
+              <div class="more-list">
+                <button type="button" class="more-item" data-modal="m-cizion-discovery"><span class="more-text"><span class="more-title">콘텐츠 디스커버리 광고 상품</span></span></button>
+                <button type="button" class="more-item" data-modal="m-cizion-influencer"><span class="more-text"><span class="more-title">인플루언서 마케팅 플랫폼 (프로토타입)</span></span></button>
+                <button type="button" class="more-item" data-modal="m-cizion-admin"><span class="more-text"><span class="more-title">내부 광고 운영 어드민</span></span></button>
+                <button type="button" class="more-item" data-modal="m-cizion-report"><span class="more-text"><span class="more-title">광고주 데일리 리포트 대시보드</span></span></button>
+              </div>
             </div>
           </div>
         </div>
@@ -876,7 +906,7 @@
     </div>
   </footer>
 
-  <!-- ========== 그 밖의 프로젝트 모달 (칩 data-modal = template id) ========== -->
+  <!-- ========== 그 밖의 프로젝트 모달 (카드 data-modal = template id, 카드의 한 줄 설명은 template 의 개요를 그대로 표시) ========== -->
   <dialog id="project-modal" aria-labelledby="pm-title">
     <button type="button" class="pm-close" aria-label="닫기">×</button>
     <div class="pm-content"></div>
@@ -1020,14 +1050,25 @@
       sync();
     })();
 
-    // 그 밖의 프로젝트 칩 클릭 → 요약 모달
+    // 그 밖의 프로젝트 카드: 모달의 개요를 한 줄 설명으로 표시, 클릭 → 요약 모달
     (function () {
+      var cards = document.querySelectorAll('.more-item[data-modal]');
+      cards.forEach(function (card) {
+        var tpl = document.getElementById(card.dataset.modal);
+        var overview = tpl && tpl.content.querySelector('.pm-body dd');
+        if (!overview) return;
+        var desc = document.createElement('span');
+        desc.className = 'more-desc';
+        desc.textContent = overview.textContent;
+        card.querySelector('.more-text').appendChild(desc);
+      });
+
       var modal = document.getElementById('project-modal');
       if (!modal || !modal.showModal) return;
       var body = modal.querySelector('.pm-content');
-      document.querySelectorAll('.chip-btn[data-modal]').forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          var tpl = document.getElementById(chip.dataset.modal);
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var tpl = document.getElementById(card.dataset.modal);
           if (!tpl) return;
           body.innerHTML = '';
           body.appendChild(tpl.content.cloneNode(true));
